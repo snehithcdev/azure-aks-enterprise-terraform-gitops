@@ -2,7 +2,7 @@ resource "azurerm_mssql_server" "main" {
   #checkov:skip=CKV_AZURE_24:Audit logs go to Log Analytics; retention is set on the workspace (30 days in dev, 90+ in prod)
   #checkov:skip=CKV2_AZURE_2:Vulnerability Assessment requires Defender for SQL (paid); tracked in the backlog
   name                          = "sql-${local.name_suffix}-${random_string.suffix.result}"
-  location                      = azurerm_resource_group.data.location
+  location                      = var.sql_location
   resource_group_name           = azurerm_resource_group.data.name
   version                       = "12.0"
   minimum_tls_version           = "1.2"

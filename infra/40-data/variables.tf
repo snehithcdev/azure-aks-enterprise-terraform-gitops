@@ -59,3 +59,9 @@ variable "sql_admin_group_object_id" {
   description = "Object ID of the Entra ID SQL admin group"
   type        = string
 }
+
+variable "sql_location" {
+  description = "Region for the SQL server; separate from location because SQL provisioning is restricted in East US for this subscription (see ADR 0002)"
+  type        = string
+  default     = "centralus"
+}
