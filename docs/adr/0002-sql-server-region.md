@@ -39,3 +39,14 @@ so the app still connects through a private IP and the network design is unchang
 - Cross-region data transfer charges apply to app-to-SQL traffic. Negligible at dev volume.
 - If the East US restriction is lifted, set `sql_location = "eastus"` in tfvars. This
   recreates the server, so plan a data migration first (`prevent_destroy` blocks it until then).
+
+## Follow-up: server name
+
+The retry in Central US failed with `InvalidResourceLocation`: the name
+`sql-aeb-dev-euxd16` was still reserved for East US by the earlier failed create,
+although no resource was visible in ARM. The server name now includes a region code
+derived from `sql_location` (`sql-aeb-dev-cus-euxd16`), following CAF naming. The new
+name was confirmed with the `Microsoft.Sql/checkNameAvailability` API before applying.
+
+Lesson: `terraform plan` does not check global name availability. After a failed
+create, check name availability before retrying.
