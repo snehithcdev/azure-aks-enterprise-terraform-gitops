@@ -15,9 +15,9 @@ A single-region, enterprise-baseline AKS platform on Azure, built entirely with 
 
 | Phase | Component | Status |
 | --- | --- | --- |
-| 0 | Repo and CI guardrails | In progress |
-| 1 | Bootstrap (state, OIDC identities) | Planned |
-| 2 | Hub and spoke networking | Planned |
+| 0 | Repo and CI guardrails | Done |
+| 1 | Bootstrap (state, OIDC identities) | Done |
+| 2 | Hub and spoke networking | In progress |
 | 3 | Shared services | Planned |
 | 4 | Data tier (Azure SQL) | Planned |
 | 5 | Azure Firewall and egress routing | Planned |

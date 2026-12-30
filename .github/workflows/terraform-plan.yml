@@ -23,6 +23,7 @@ jobs:
       matrix:
         layer:
           - 00-bootstrap
+          - 10-hub
     defaults:
       run:
         working-directory: infra/${{ matrix.layer }}
@@ -42,3 +43,17 @@ jobs:
 
       - name: terraform plan
         run: terraform plan -input=false -lock-timeout=5m
+
+  plan-summary:
+    name: plan-summary
+    runs-on: ubuntu-latest
+    needs: plan
+    if: always()
+    steps:
+      - name: Check all plan jobs passed
+        run: |
+          if [ "${{ needs.plan.result }}" != "success" ]; then
+            echo "One or more plan jobs failed: ${{ needs.plan.result }}"
+            exit 1
+          fi
+          echo "All plan jobs passed."
