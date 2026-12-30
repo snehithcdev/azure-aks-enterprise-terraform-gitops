@@ -1,0 +1,39 @@
+name: security-scan
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tflint:
+    name: tflint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: terraform-linters/setup-tflint@v4
+
+      - name: tflint init
+        run: tflint --init --config "$GITHUB_WORKSPACE/.tflint.hcl"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: tflint
+        run: tflint --recursive --config "$GITHUB_WORKSPACE/.tflint.hcl" --format compact
+
+  scan-summary:
+    name: scan-summary
+    runs-on: ubuntu-latest
+    needs: [tflint]
+    if: always()
+    steps:
+      - name: Check all scanners passed
+        run: |
+          if [ "${{ needs.tflint.result }}" != "success" ]; then
+            echo "One or more scanners failed."
+            exit 1
+          fi
+          echo "All scanners passed."
