@@ -16,14 +16,16 @@ env:
 
 jobs:
   plan:
-    name: plan (${{ matrix.layer }})
+    name: plan (${{ matrix.layer }}${{ matrix.env && format(' {0}', matrix.env) || '' }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        layer:
-          - 00-bootstrap
-          - 10-hub
+        include:
+          - layer: 00-bootstrap
+          - layer: 10-hub
+          - layer: 20-spoke
+            env: dev
     defaults:
       run:
         working-directory: infra/${{ matrix.layer }}
@@ -36,13 +38,13 @@ jobs:
         run: terraform fmt -check
 
       - name: terraform init
-        run: terraform init -input=false
+        run: terraform init -input=false ${{ matrix.env && format('-backend-config={0}.backend.hcl', matrix.env) || '' }}
 
       - name: terraform validate
         run: terraform validate
 
       - name: terraform plan
-        run: terraform plan -input=false -lock-timeout=5m
+        run: terraform plan -input=false -lock-timeout=5m ${{ matrix.env && format('-var-file={0}.tfvars', matrix.env) || '' }}
 
   plan-summary:
     name: plan-summary

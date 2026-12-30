@@ -23,14 +23,16 @@ env:
 
 jobs:
   apply:
-    name: apply (${{ matrix.layer }})
+    name: apply (${{ matrix.layer }}${{ matrix.env && format(' {0}', matrix.env) || '' }})
     runs-on: ubuntu-latest
     environment: dev
     strategy:
       max-parallel: 1
       matrix:
-        layer:
-          - 10-hub
+        include:
+          - layer: 10-hub
+          - layer: 20-spoke
+            env: dev
     defaults:
       run:
         working-directory: infra/${{ matrix.layer }}
@@ -40,10 +42,10 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
 
       - name: terraform init
-        run: terraform init -input=false
+        run: terraform init -input=false ${{ matrix.env && format('-backend-config={0}.backend.hcl', matrix.env) || '' }}
 
       - name: terraform plan
-        run: terraform plan -input=false -lock-timeout=5m -out=tfplan
+        run: terraform plan -input=false -lock-timeout=5m ${{ matrix.env && format('-var-file={0}.tfvars', matrix.env) || '' }} -out=tfplan
 
       - name: terraform apply
         run: terraform apply -input=false tfplan
