@@ -21,3 +21,9 @@ variable "hub_subnets" {
     address_prefixes = list(string)
   }))
 }
+
+variable "tflint_test_unused" {
+  description = "Deliberately unused, to prove tflint catches it. Remove after the test."
+  type        = string
+  default     = "test"
+}
