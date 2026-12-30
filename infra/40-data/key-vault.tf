@@ -15,6 +15,10 @@ resource "azurerm_key_vault" "main" {
     bypass         = "AzureServices"
   }
 
+  lifecycle {
+    prevent_destroy = true
+  }
+
   tags = local.tags
 }
 

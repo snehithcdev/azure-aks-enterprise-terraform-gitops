@@ -1,4 +1,6 @@
 resource "azurerm_mssql_server" "main" {
+  #checkov:skip=CKV_AZURE_24:Audit logs go to Log Analytics; retention is set on the workspace (30 days in dev, 90+ in prod)
+  #checkov:skip=CKV2_AZURE_2:Vulnerability Assessment requires Defender for SQL (paid); tracked in the backlog
   name                          = "sql-${local.name_suffix}-${random_string.suffix.result}"
   location                      = azurerm_resource_group.data.location
   resource_group_name           = azurerm_resource_group.data.name
@@ -16,10 +18,16 @@ resource "azurerm_mssql_server" "main" {
     type = "SystemAssigned"
   }
 
+  lifecycle {
+    prevent_destroy = true
+  }
+
   tags = local.tags
 }
 
 resource "azurerm_mssql_database" "app" {
+  #checkov:skip=CKV_AZURE_229:Zone redundancy adds cost in dev; availability zones are tracked in the backlog
+  #checkov:skip=CKV_AZURE_224:Ledger is for tamper-evident records (e.g. financial); not needed for this app and cannot be turned off once enabled
   name                        = "sqldb-app"
   server_id                   = azurerm_mssql_server.main.id
   sku_name                    = var.sql_sku
@@ -28,6 +36,10 @@ resource "azurerm_mssql_database" "app" {
   max_size_gb                 = var.sql_max_size_gb
   storage_account_type        = "Local"
   zone_redundant              = false
+
+  lifecycle {
+    prevent_destroy = true
+  }
 
   tags = local.tags
 }
