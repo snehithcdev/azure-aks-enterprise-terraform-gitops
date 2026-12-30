@@ -1,4 +1,5 @@
 resource "azurerm_subnet" "hub" {
+  #checkov:skip=CKV2_AZURE_31:Hub subnets are Azure Firewall subnets; Azure does not support NSGs on them
   for_each = var.hub_subnets
 
   name                 = each.key
