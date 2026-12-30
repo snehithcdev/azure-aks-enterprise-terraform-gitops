@@ -26,15 +26,29 @@ jobs:
       - name: tflint
         run: tflint --recursive --config "$GITHUB_WORKSPACE/.tflint.hcl" --format compact
 
+  checkov:
+    name: checkov
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra
+          framework: terraform
+          quiet: true
+          output_format: cli
+
   scan-summary:
     name: scan-summary
     runs-on: ubuntu-latest
-    needs: [tflint]
+    needs: [tflint, checkov]
     if: always()
     steps:
       - name: Check all scanners passed
         run: |
-          if [ "${{ needs.tflint.result }}" != "success" ]; then
+          if [ "${{ needs.tflint.result }}" != "success" ] || [ "${{ needs.checkov.result }}" != "success" ]; then
             echo "One or more scanners failed."
             exit 1
           fi
