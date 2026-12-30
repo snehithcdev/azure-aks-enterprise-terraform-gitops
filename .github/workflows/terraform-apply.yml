@@ -34,6 +34,8 @@ jobs:
           - layer: 20-spoke
             env: dev
           - layer: 30-shared
+          - layer: 40-data
+            env: dev
     defaults:
       run:
         working-directory: infra/${{ matrix.layer }}

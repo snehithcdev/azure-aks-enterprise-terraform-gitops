@@ -18,8 +18,8 @@ A single-region, enterprise-baseline AKS platform on Azure, built entirely with 
 | 0 | Repo and CI guardrails | Done |
 | 1 | Bootstrap (state, OIDC identities) | Done |
 | 2 | Hub and spoke networking | Done |
-| 3 | Shared services | Planned |
-| 4 | Data tier (Azure SQL) | Planned |
+| 3 | Shared services | Done |
+| 4 | Data tier (Key Vault, Azure SQL) | In progress |
 | 5 | Azure Firewall and egress routing | Planned |
 | 6 | AKS | Planned |
 | 7 | Application (Helm) | Planned |
