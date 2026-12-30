@@ -26,6 +26,7 @@ jobs:
           - layer: 10-hub
           - layer: 20-spoke
             env: dev
+          - layer: 30-shared
     defaults:
       run:
         working-directory: infra/${{ matrix.layer }}
