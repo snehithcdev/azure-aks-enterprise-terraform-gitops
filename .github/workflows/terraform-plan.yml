@@ -29,6 +29,7 @@ jobs:
           - layer: 30-shared
           - layer: 40-data
             env: dev
+          - layer: 50-firewall
     defaults:
       run:
         working-directory: infra/${{ matrix.layer }}

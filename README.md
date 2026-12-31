@@ -20,7 +20,7 @@ A single-region, enterprise-baseline AKS platform on Azure, built entirely with 
 | 2 | Hub and spoke networking | Done |
 | 3 | Shared services | Done |
 | 4 | Data tier (Key Vault, Azure SQL) | Done |
-| 5 | Azure Firewall and egress routing | Planned |
+| 5 | Azure Firewall and egress routing | In progress |
 | 6 | AKS | Planned |
 | 7 | Application (Helm) | Planned |
 | 8 | GitOps (Argo CD) | Planned |
