@@ -1,4 +1,5 @@
 resource "azurerm_firewall" "hub" {
+  #checkov:skip=CKV_AZURE_216:Threat intelligence Deny mode requires Standard or higher; Basic only supports Alert (set in the policy), prod would use Deny
   name                = "fw-${var.prefix}-hub"
   location            = var.location
   resource_group_name = local.hub_resource_group_name
